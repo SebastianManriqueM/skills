@@ -1,0 +1,56 @@
+\documentclass[11pt]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\title{[Report title]}
+\author{[Author or organization]}
+\date{[Issue date]}
+
+\begin{document}
+\maketitle
+
+\chapter*{Executive summary}
+\addcontentsline{toc}{chapter}{Executive summary}
+[Write last: purpose, approach, supported findings, uncertainty, decision
+implication, and next action.]
+
+\tableofcontents
+
+\chapter{Objectives and scope}
+[State the reader's question, system boundary, study period, and exclusions.]
+
+\chapter{Background and evidence}
+[Synthesize verified sources; cite only populated bibliography keys.]
+
+\chapter{Data and assumptions}
+[Identify input provenance, versions, units, baseline, and assumptions.]
+
+\chapter{Methods}
+[Explain reproducible methods, metrics, validation, and sensitivity checks
+actually performed. Label planned methods as planned.]
+
+\chapter{Results}
+[Include only supplied or verified results. Replace this section for a proposal
+or evidence review without completed study results.]
+
+\chapter{Discussion and limitations}
+[Interpret evidence within its scope and disclose uncertainty and gaps.]
+
+\chapter{Conclusions and recommendations}
+[Answer the question using evidence in the body and specify next actions.]
+
+% Enable after adding verified entries and citations.
+% \bibliographystyle{plainnat}
+% \bibliography{references}
+
+\appendix
+\chapter{Reproducibility details}
+[Optional supporting inputs, formulas, model settings, and detailed tables.]
+
+\end{document}

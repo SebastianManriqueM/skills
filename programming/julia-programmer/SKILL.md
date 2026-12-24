@@ -22,6 +22,10 @@ Load when the task involves any of:
 - Setting up a `Test.jl` suite or adding a new `@testset`.
 - Deciding between positional vs keyword arguments, or mutating vs pure.
 
+For unexpected failures, start with the
+[debugging workflow](../debugging-workflow/SKILL.md) before editing production
+code, then use this skill to implement and verify the fix.
+
 ## Core Principles
 
 1. **Test-Driven Development (TDD)** — write a failing `@testset` first,
@@ -151,7 +155,20 @@ For boolean toggles like `verbose::Bool = true` or
 `skip_zero_lodf::Bool = true`, a keyword argument is appropriate — these
 are options, not domain dimensions.
 
+## Version-Sensitive Dependency APIs
+
+Check the active Julia project and the resolved version in `Manifest.toml` or
+with `Base.pkgversion` on the loaded dependency. Verify the signature and
+behavior against that version's official docs or installed methods. Run a
+minimal call in the active project when accepted arguments or the return shape
+matter. Report what you could not verify and do not assume the latest docs apply.
+
 ## Type Stability and Performance
+
+Use [backend performance](../backend-performance/SKILL.md) to profile and
+benchmark before optimizing. [Julia performance measurement](../julia-performance-measurement/SKILL.md)
+covers compilation warm-up, allocation measurement, and mutation-safe
+benchmarks.
 
 - Return the same concrete type on every code path of a function. Do not
   return `nothing` from one branch and a `DataFrame` from another.
@@ -159,8 +176,8 @@ are options, not domain dimensions.
   element type or a `Union{Nothing, T}` when truly optional.
 - Pre-allocate when the size is known. Use `sizehint!` for dictionaries
   with predictable growth.
-- Broadcast (`f.(x)`) instead of explicit loops for elementwise vector
-  operations.
+- Use broadcasting (`f.(x)`) when it makes elementwise operations clearer.
+  Do not assume it is faster than an explicit loop.
 - Reach for `view(...)` and `@views` only when profiling shows allocations
   matter — readability comes first.
 
@@ -194,6 +211,11 @@ Follow **red → green → refactor**:
 2. **Green** — implement the minimum code to make the test pass.
 3. **Refactor** — improve names, split functions, remove duplication.
    Tests must stay green.
+
+For changes spanning contracts or layers, use
+[multi-module changes](../multi-module-changes/SKILL.md) to plan and verify
+working slices through the public interface. Small changes do not need a
+separate slicing plan.
 
 ### Test file structure
 

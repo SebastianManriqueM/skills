@@ -20,6 +20,10 @@ Reusable workflow for implementing Python code with predictable quality and test
 - Refactoring with behavior preservation.
 - Adding tests for existing logic.
 
+For unexpected failures, start with the
+[debugging workflow](../debugging-workflow/SKILL.md) before editing production
+code, then use this skill to implement and verify the fix.
+
 ## Constraints
 - Follow Test-Driven Development (TDD) by default.
 - Keep function design aligned with single responsibility.
@@ -31,16 +35,13 @@ Reusable workflow for implementing Python code with predictable quality and test
 - Avoid hidden coupling: depend on explicit public contracts, not another module's private state or implementation details. An internal change to one class should not require unrelated consumers and their tests to change unless its public contract changes.
 - Keep each Python script or module at or below 1,500 lines. Before creating or extending a file beyond this limit, or adding code to an already oversized file, stop and present module-splitting or refactoring options and their trade-offs to the user. Discuss the options and obtain approval for the approach before proceeding.
 
-## Performance Defaults (Vectorization-First)
+## Performance Changes
 
-For performance-sensitive data-processing and result-collection code:
-
-- Prefer NumPy/pandas vectorization over Python row-by-row loops when behavior can be preserved.
-- Prefer one-pass extraction into arrays (for example with `np.fromiter`) and reuse arrays for totals, filtering, and exports.
-- Prefer constructing DataFrames once from column arrays instead of repeated list appends in loops.
-- Prefer `reshape`/`repeat`/`tile` patterns for cartesian-index outputs (for example `(hour, tech)` and `(line, hour)`).
-- Preserve exact output schema and column ordering when refactoring to vectorized paths.
-- Use Python loops only when vectorization would materially reduce clarity or change semantics.
+Use [backend performance](../backend-performance/SKILL.md) to profile and
+benchmark before optimizing. [Python performance measurement](../python-performance-measurement/SKILL.md)
+covers timers, memory measurement, and NumPy/pandas patterns. Treat
+vectorization as a candidate, not a reason to skip the baseline or change the
+output contract.
 
 ## Procedure
 
@@ -49,11 +50,22 @@ For performance-sensitive data-processing and result-collection code:
 2. Define expected inputs, outputs, and failure modes.
 3. Determine whether API changes are required.
 
+For a version-sensitive dependency API, identify the resolved version in the
+project's lockfile or active environment. Verify the signature and behavior
+against that version's official docs or installed implementation. Run a minimal
+call in the project's environment when accepted arguments or the return shape
+matter. Report what you could not verify and do not assume the latest docs apply.
+
 ### 2. Apply TDD Cycle (Mandatory)
 1. Write a failing test first.
 2. Implement the smallest change needed to pass.
 3. Refactor while keeping tests green.
 4. Repeat for each behavior slice.
+
+For changes spanning contracts or layers, use
+[multi-module changes](../multi-module-changes/SKILL.md) to plan and verify
+working slices through the public interface. Small changes do not need a
+separate slicing plan.
 
 ### 3. Enforce API Signature Rules
 1. Keep maximum 2 mandatory positional arguments.

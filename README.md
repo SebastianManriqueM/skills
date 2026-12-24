@@ -19,6 +19,10 @@ matching scoping skill.
 | Skill | Use it to |
 | --- | --- |
 | [Debugging workflow](programming/debugging-workflow/SKILL.md) | Reproduce and isolate Python or Julia failures, then verify the fix. |
+| [Backend performance](programming/backend-performance/SKILL.md) | Choose representative workloads, profile bottlenecks, and compare benchmarks. |
+| [Python performance measurement](programming/python-performance-measurement/SKILL.md) | Time Python workloads, profile CPU costs, and trace allocations. |
+| [Julia performance measurement](programming/julia-performance-measurement/SKILL.md) | Benchmark warmed Julia workloads and measure time and allocations. |
+| [Multi-module changes](programming/multi-module-changes/SKILL.md) | Deliver tested changes across module boundaries while protecting callers and stored data. |
 | [Python implementation](programming/python-code-implementation-workflow/SKILL.md) | Build and refactor in tested slices, verify dependency APIs, and measure performance. |
 | [Python documentation](programming/python-documentation-workflow/SKILL.md) | Write and review NumPy-style docstrings and Markdown documentation. |
 | [Julia programmer](programming/julia-programmer/SKILL.md) | Write idiomatic Julia with stable APIs, focused tests, and comparable benchmarks. |

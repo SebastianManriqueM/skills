@@ -26,6 +26,7 @@ matching scoping skill.
 | [Python implementation](programming/python-code-implementation-workflow/SKILL.md) | Build and refactor in tested slices, verify dependency APIs, and measure performance. |
 | [Python documentation](programming/python-documentation-workflow/SKILL.md) | Write and review NumPy-style docstrings and Markdown documentation. |
 | [Power system documentation](programming/power-system-docs/SKILL.md) | Design and review Python and Julia guides for power models, simulations, translators and GUI/API workflows. |
+| [infrasys data models](programming/infrasys-data-models/SKILL.md) | Build, validate and optimize Python power system graphs, time series and import/export adapters. |
 | [Julia programmer](programming/julia-programmer/SKILL.md) | Write idiomatic Julia with stable APIs, focused tests, and comparable benchmarks. |
 | [Julia docstrings](programming/julia-docstring-jump-style/SKILL.md) | Document Julia APIs using JuMP-style conventions. |
 | [GitHub commit and push](github/github-commit-push-workflow/SKILL.md) | Prepare focused Conventional Commits and push branches using GitHub CLI. |
